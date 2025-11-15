@@ -1,0 +1,66 @@
+<header class="navbar">
+  <div class="logo">API de Citas Médicas</div>
+
+  <nav class="nav-links">
+    <!-- Navegación usando métodos TS para respetar AuthGuard -->
+    <a (click)="irDashboard()" routerLinkActive="active">Inicio</a>
+    <a (click)="editarPaciente()" routerLinkActive="active">Usuarios</a>
+    <a (click)="gestionarEspecialidades()" routerLinkActive="active">Especialidades</a>
+    <a (click)="gestionarMedicamentos()" routerLinkActive="active">Medicamentos</a>
+    <a (click)="crearAdministrador()" routerLinkActive="active">Administradores</a>
+  </nav>
+
+  <button class="logout" (click)="cerrarSesion()">Cerrar sesión</button>
+</header>
+
+<main class="container">
+  <h2 class="title">Panel de control</h2>
+  <p class="subtitle">Bienvenido, Administrador.</p>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Gestión de usuarios</h3>
+      <div class="buttons">
+        <button class="btn blue" (click)="crearMedico()">Crear médico</button>
+        <button class="btn gray" (click)="crearAdministrador()">Crear administrador</button>
+        <button class="btn edit" (click)="editarPaciente()">Editar paciente</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Gestión de catálogos</h3>
+      <div class="buttons">
+        <button class="btn blue" (click)="gestionarEspecialidades()">
+          Gestionar especialidades
+        </button>
+        <button class="btn blue" (click)="gestionarMedicamentos()">Gestionar medicamentos</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="reports">
+    <div class="report-card active">
+      <div class="icon">📅</div>
+      <div>
+        <p class="number">{{ citasActivasHoy }}</p>
+        <p class="label">Citas activas hoy</p>
+      </div>
+    </div>
+
+    <div class="report-card canceled">
+      <div class="icon">❌</div>
+      <div>
+        <p class="number">{{ citasCanceladas }}</p>
+        <p class="label">Citas canceladas</p>
+      </div>
+    </div>
+
+    <div class="report-card patients">
+      <div class="icon">👤</div>
+      <div>
+        <p class="number">{{ pacientesActivos }}</p>
+        <p class="label">Pacientes activos</p>
+      </div>
+    </div>
+  </section>
+</main>
